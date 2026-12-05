@@ -12,6 +12,8 @@ const designs = [
   ['grand-opening-premium.html', 'CFG.company'],
   ['gruhapravesham-premium.html', 'CFG.family'],
   ['baby-shower-teddy-dreams.html', 'CFG.hosts'],
+  ['birthday-royal-prince.html', 'CFG.name'],
+  ['ganesh-chaturthi-luxury.html', 'CFG.family'],
 ];
 describe('imported premium invitations', () => {
   it.each(designs)('registers %s with its media, cover and editable details', (filename, fieldId) => {

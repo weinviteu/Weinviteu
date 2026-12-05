@@ -4,6 +4,8 @@ const posters = new Set([
   "grand-opening-premium.html",
   "gruhapravesham-premium.html",
   "baby-shower-teddy-dreams.html",
+  "birthday-royal-prince.html",
+  "ganesh-chaturthi-luxury.html",
 
   "baby-naming-little-star.html",
   "wedding-golden-vows.html",

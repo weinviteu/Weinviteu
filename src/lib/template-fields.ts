@@ -17,6 +17,8 @@ const names: Record<string, string> = {
   photo: 'Portrait', couplePhoto: 'Couple portrait', then: 'Then portrait', now: 'Now portrait', logo: 'Company logo',
   src: 'Photo', cap: 'Caption', speakers: 'Speaker', company: 'Company', event: 'Event name', title: 'Title',
   hi: 'Hindi text', lineAbove: 'Line above names', lineBelow: 'Line below names', thanks: 'Thank-you message',
+  family: 'Family name', relation: 'Son or daughter', city: 'City', area: 'Area / locality', dressCode: 'Dress code',
+  endDate: 'Event end date & time (with timezone)',
 };
 function describe(id: string, value: string | number): Pick<TemplateField, 'label' | 'group' | 'kind'> {
   const parts = id.split('.');

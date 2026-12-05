@@ -159,6 +159,30 @@ export const bundledTemplates: Template[] = [
     "price": "2999",
     "original_price": "",
     "tier": "premium"
+  },
+  {
+    "id": -8113,
+    "category": "Birthday",
+    "title": "Royal Little Prince",
+    "filename": "birthday-royal-prince.html",
+    "badge": "BOW DOORS",
+    "enabled": true,
+    "created_at": "2026-12-05T10:00:00.000Z",
+    "price": "3999",
+    "original_price": "",
+    "tier": "luxury"
+  },
+  {
+    "id": -8114,
+    "category": "Traditional",
+    "title": "Ganesh Chaturthi Utsav",
+    "filename": "ganesh-chaturthi-luxury.html",
+    "badge": "TEMPLE DOORS",
+    "enabled": true,
+    "created_at": "2026-12-05T10:00:00.000Z",
+    "price": "3999",
+    "original_price": "",
+    "tier": "luxury"
   }
 ];
 
