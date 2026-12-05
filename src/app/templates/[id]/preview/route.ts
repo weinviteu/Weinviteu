@@ -38,14 +38,22 @@ function withContactButton(html: string, title: string) {
     @media (prefers-reduced-motion:reduce) { a, :host([data-spot]) a { transition:none; animation:none; } }
   </style><a href=${JSON.stringify(href)} target="_blank" rel="noopener" aria-label="Want this design? Chat with us on WhatsApp">${WHATSAPP_MARK}<span><small>Want this design?</small>Chat with us</span></a>\`;
   // The invitation's own frame: on desktop many designs are a centred column; full-width designs use the whole screen.
-  const frameLeft = () => {
+  // A design drawn as a phone on desktop (it starts below the top of the screen) gets the button beside the phone's
+  // top-left corner when there is room, so it never covers the phone's frame, notch or the invitation itself.
+  const frame = () => {
     for (const el of document.elementsFromPoint(innerWidth / 2, innerHeight / 2).reverse()) {
       const r = el.getBoundingClientRect();
-      if (r.width >= 280 && r.width < innerWidth * 0.8 && r.height >= innerHeight * 0.9 && Math.abs(r.left + r.right - innerWidth) < 80) return Math.max(0, Math.round(r.left));
+      if (r.width >= 280 && r.width < innerWidth * 0.8 && r.height >= innerHeight * 0.9 && Math.abs(r.left + r.right - innerWidth) < 80) return [Math.max(0, Math.round(r.left)), Math.max(0, Math.round(r.top))];
     }
-    return 0;
+    return [0, 0];
   };
-  const pin = () => { host.style.left = "calc(" + (frameLeft() + 12) + "px + env(safe-area-inset-left,0px))"; host.dataset.spot = "pinned"; };
+  const pin = () => {
+    const [left, top] = frame(), width = host.getBoundingClientRect().width || 150;
+    const beside = top >= 8 && left >= width + 28;
+    host.style.left = "calc(" + (beside ? left - width - 16 : left + 12) + "px + env(safe-area-inset-left,0px))";
+    host.style.top = "calc(" + (beside ? top + 4 : 12) + "px + env(safe-area-inset-top,0px))";
+    host.dataset.spot = "pinned";
+  };
   const add = () => {
     document.body.appendChild(host);
     setTimeout(pin, 500);

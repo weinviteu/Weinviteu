@@ -126,10 +126,11 @@ a{color:inherit}
   box-shadow:0 0 18px 6px #ffe9b0,0 0 50px 14px #ffd9a0aa;transform:scaleY(0);opacity:0;transform-origin:50% var(--sy,55%);transition:transform .55s var(--ease),opacity .3s}
 #cover.cracking .crack{transform:scaleY(1);opacity:1}#cover.opening .crack{opacity:0;transition:opacity 1s .4s}
 .cover-top{position:absolute;left:0;right:0;top:calc(5.5% + env(safe-area-inset-top));text-align:center;z-index:3;padding:22px 10px 26px;
-  background:radial-gradient(ellipse 58% 62% at 50% 50%,#fdeef0f2 0%,#fbe6e9cc 55%,transparent 75%)}
+  filter:drop-shadow(0 0 1px #fff7f8) drop-shadow(0 0 5px #fff1f3cc) drop-shadow(0 1px 12px #fde4e9aa)}
 .cover-top .k{font:400 11px var(--caps);letter-spacing:.34em;color:var(--rose-d);text-transform:uppercase}
 .cover-top h1{font:400 66px/1.05 var(--script);margin:4px 0 0;padding:0 10px}
 .cover-top .s{font:italic 400 16px var(--serif);color:var(--rose-d)}
+.cover-top .k,.cover-top .s{text-shadow:0 0 2px #fff,0 0 7px #fff8f9,0 0 14px #fde9ee}
 .cover-top .s em{font-style:normal;font-family:var(--caps);font-size:13px;letter-spacing:.22em}
 #cover.opening .cover-top,#cover.opening .cover-cta,#cover.opening #seal{opacity:0!important;transition:opacity .4s!important}
 #cover.opening{background:transparent;transition:background .3s}#cover.opening .glow{opacity:0!important}
