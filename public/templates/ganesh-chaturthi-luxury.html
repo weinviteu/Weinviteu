@@ -225,6 +225,7 @@ a{color:inherit}
 .vsnd{position:absolute;left:16px;top:calc(36px + env(safe-area-inset-top));z-index:3;height:32px;padding:0 12px 0 9px;border-radius:20px;display:flex;align-items:center;gap:6px;
   background:#00000059;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #f3dfa244;font:500 13px var(--serif);color:#fff}
 .vsnd svg{width:15px;height:15px}
+.vsnd{display:none!important} /* the films carry no sound of their own */
 .vtitle{position:absolute;left:0;right:0;top:calc(var(--vh)*15);text-align:center;transition:opacity 1s,transform 1.2s var(--ease),filter 1s}
 .vtitle .kick{color:var(--gold-l);opacity:.95}
 .vtitle .vscript{font:400 4em/1.1 var(--script);padding:0 .2em;text-shadow:0 6px 30px #000a}
@@ -373,8 +374,8 @@ a{color:inherit}
   .desk .tip i::after{content:'';position:absolute;left:50%;top:6px;width:2px;height:6px;margin-left:-1px;border-radius:2px;background:var(--rose);animation:wheel 1.6s infinite}
   @keyframes wheel{to{transform:translateY(10px);opacity:0}}
   .phone{grid-column:2;position:relative;flex:none;width:calc(390px * var(--fit,1));height:calc(844px * var(--fit,1))}
-  #app{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--fit,1));transform-origin:0 0;border-radius:52px}
-  .phone #app{box-shadow:0 0 0 11px #2a0f07,0 0 0 12px #f6dc9a,0 50px 110px #7a2a1066,0 0 120px #fff6}
+  #app{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--fit,1));transform-origin:0 0;border-radius:52px;clip-path:inset(0 round 52px);-webkit-clip-path:inset(0 round 52px)}
+  .phone{border-radius:calc(52px * var(--fit,1));box-shadow:0 0 0 11px #2a0f07,0 0 0 12px #f6dc9a,0 50px 110px #7a2a1066,0 0 120px #fff6}
   .phone::before{content:'';position:absolute;left:50%;top:calc(12px * var(--fit,1));width:calc(110px * var(--fit,1));height:calc(30px * var(--fit,1));margin-left:calc(-55px * var(--fit,1));border-radius:20px;background:#0d0503;z-index:100}
   @media (max-width:1180px){.desk .addr{font-size:16px}.desk{max-width:280px}}
 }
@@ -430,8 +431,8 @@ a{color:inherit}
 <div class="phone">
 <div id="app">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <linearGradient id="inkGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6dc9a"/><stop offset=".45" stop-color="#fff4cf"/><stop offset=".55" stop-color="#e2b04f"/><stop offset="1" stop-color="#f6dc9a"/></linearGradient>
-    <linearGradient id="inkRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a2424"/><stop offset=".5" stop-color="#c8432c"/><stop offset="1" stop-color="#7d1a1d"/></linearGradient>
+    <linearGradient id="inkGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="0"><stop offset="0" stop-color="#f6dc9a"/><stop offset=".45" stop-color="#fff4cf"/><stop offset=".55" stop-color="#e2b04f"/><stop offset="1" stop-color="#f6dc9a"/></linearGradient>
+    <linearGradient id="inkRed" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="340" y2="46"><stop offset="0" stop-color="#9a2424"/><stop offset=".5" stop-color="#c8432c"/><stop offset="1" stop-color="#7d1a1d"/></linearGradient>
   </defs></svg>
 
   <div id="bg" aria-hidden="true"><div class="cam">
@@ -470,7 +471,7 @@ a{color:inherit}
 
     <!-- 2 · FILM I -->
     <section class="page vpage" id="p-v1" data-film="1" data-decor="off" data-dark data-trans="iris">
-      <video src="/template-assets/premium/a65f0d749f4339af17f8.mp4" poster="/template-assets/premium/47e26edf51fc9cadaa12.jpg" playsinline muted preload="auto"></video>
+      <video src="/template-assets/premium/5e25b1a6110e1d82a426.mp4" poster="/template-assets/premium/47e26edf51fc9cadaa12.jpg" playsinline muted preload="auto"></video>
       <div class="vshade"></div>
       <div class="vseg"></div>
       <button class="vsnd" aria-label="Turn sound on"></button>
@@ -545,7 +546,7 @@ a{color:inherit}
 
     <!-- 7 · FILM II -->
     <section class="page vpage" id="p-v2" data-film="2" data-decor="off" data-dark data-trans="iris">
-      <video src="/template-assets/premium/79184a1f0a1be0517181.mp4" poster="/template-assets/premium/64d021237bf93c7e79cb.jpg" playsinline muted preload="metadata"></video>
+      <video src="/template-assets/premium/df6d5f1e6d7b482980c4.mp4" poster="/template-assets/premium/64d021237bf93c7e79cb.jpg" playsinline muted preload="metadata"></video>
       <div class="vshade"></div>
       <div class="vseg"></div>
       <button class="vsnd" aria-label="Turn sound on"></button>
@@ -649,6 +650,10 @@ const F={family:esc(FAM),utsav:'Utsav · '+YR,venue:esc(CFG.venue),venueShort:es
 [0,90,210,240,630].forEach((m,i)=>F['t'+i]=tm(m));
 document.querySelectorAll('[data-f]').forEach(el=>{const v=F[el.dataset.f];if(v!=null)el.innerHTML=v});
 document.title=CONFIG.title;
+/* Safari paints stretched SVG text (textLength + lengthAdjust) only partly, so each drawn line is sized to its width instead */
+const fitInk=()=>document.querySelectorAll('svg.ink text').forEach(t=>{const want=+(t.dataset.tl||(t.dataset.tl=t.getAttribute('textLength')));if(!want)return;
+  t.removeAttribute('textLength');t.removeAttribute('lengthAdjust');t.style.fontSize='';const fs=parseFloat(getComputedStyle(t).fontSize),nat=t.getComputedTextLength();if(nat>0)t.style.fontSize=(fs*want/nat).toFixed(2)+'px'});
+fitInk();document.fonts&&document.fonts.ready.then(fitInk);
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const app=$('#app'), cover=$('#cover');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -850,7 +855,7 @@ $('#hint').addEventListener('click',e=>{e.stopPropagation();next()});
 app.addEventListener('pointerdown',e=>{if(!opened||e.target.closest('input,textarea,button,a,canvas,.diya'))return;const[x,y]=toLocal(e.clientX,e.clientY);for(let i=0;i<7;i++){const a=i/7*6.28;fx.spark(x,y,{vx:Math.cos(a)*2.2,vy:Math.sin(a)*2.2,max:38,s:2.2})}},{passive:true});
 
 /* ================= Video pages: the film plays through, captions follow it ================= */
-const CAPS={1:[0,1.5,3.0,4.5],2:[0,2.6,5.2,7.8]};
+const CAPS={1:[0,1.1,2.2,3.3],2:[0,2.6,5.2,7.8]};
 const ICON_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 5 6M22 9l-5 6"/></svg>';
 const ICON_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const RATE=.85, LEAD=1400;

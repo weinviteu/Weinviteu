@@ -224,6 +224,7 @@ a{color:inherit}
 .vsnd{position:absolute;left:16px;top:calc(36px + env(safe-area-inset-top));z-index:3;height:32px;padding:0 12px 0 9px;border-radius:20px;display:flex;align-items:center;gap:6px;
   background:#00000059;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #f3dfa244;font:400 11px var(--serif);color:#fff}
 .vsnd svg{width:15px;height:15px}
+.vsnd{display:none!important} /* the films carry no sound of their own */
 .vtitle{position:absolute;left:0;right:0;top:calc(var(--vh)*15);text-align:center;transition:opacity 1s,transform 1.2s var(--ease),filter 1s}
 .vtitle .kick{color:var(--gold-l);opacity:.9}
 .vtitle .vscript{font:400 4.2em/1.1 var(--script);padding:0 .2em;text-shadow:0 6px 30px #000a}
@@ -377,10 +378,10 @@ a{color:inherit}
   .desk .tip i::after{content:'';position:absolute;left:50%;top:6px;width:2px;height:6px;margin-left:-1px;border-radius:2px;background:var(--rose);animation:wheel 1.6s infinite}
   @keyframes wheel{to{transform:translateY(10px);opacity:0}}
   .phone{grid-column:2}
-    .phone #app{box-shadow:0 0 0 11px #2a0f17,0 0 0 12px #c9a24a88,0 50px 110px #8e2f4c55,0 0 120px #fff8}
+    .phone{border-radius:calc(52px * var(--fit,1));box-shadow:0 0 0 11px #2a0f17,0 0 0 12px #c9a24a88,0 50px 110px #8e2f4c55,0 0 120px #fff8}
   @media (max-width:1180px){.desk .addr{font-size:14px}.desk{max-width:280px}}
   .phone{position:relative;flex:none;width:calc(390px * var(--fit,1));height:calc(844px * var(--fit,1))}
-  #app{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--fit,1));transform-origin:0 0;border-radius:52px}
+  #app{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--fit,1));transform-origin:0 0;border-radius:52px;clip-path:inset(0 round 52px);-webkit-clip-path:inset(0 round 52px)}
   .phone::before{content:'';position:absolute;left:50%;top:calc(12px * var(--fit,1));width:calc(110px * var(--fit,1));height:calc(30px * var(--fit,1));margin-left:calc(-55px * var(--fit,1));border-radius:20px;background:#0d0306;z-index:100}
 }
 @media (max-width:899px),(hover:none),(pointer:coarse){.phone{display:contents}}
@@ -443,7 +444,7 @@ a{color:inherit}
 
     <!-- 2 · VIDEO PART 1 -->
     <section class="page vpage" id="p-v1" data-film="1" data-decor="off" data-dark data-trans="iris">
-      <video src="/template-assets/premium/f96b8a57fbe201870e46.mp4" poster="/template-assets/premium/6ae86bbaf813d6af47eb.jpg" playsinline muted preload="auto"></video>
+      <video src="/template-assets/premium/3b14e1737422c9eea0df.mp4" poster="/template-assets/premium/6ae86bbaf813d6af47eb.jpg" playsinline muted preload="auto"></video>
       <div class="vshade"></div>
       <div class="vseg"></div>
       <button class="vsnd" aria-label="Turn sound on"></button>
@@ -534,7 +535,7 @@ a{color:inherit}
 
     <!-- 6 · VIDEO PART 2 -->
     <section class="page vpage" id="p-v2" data-film="2" data-decor="off" data-dark data-trans="iris">
-      <video src="/template-assets/premium/6ce675759fae9bcd93a9.mp4" poster="/template-assets/premium/469c562226c19ad43290.jpg" playsinline muted preload="metadata"></video>
+      <video src="/template-assets/premium/8822a3a8ab9f66f8a2f9.mp4" poster="/template-assets/premium/469c562226c19ad43290.jpg" playsinline muted preload="metadata"></video>
       <div class="vshade"></div>
       <div class="vseg"></div>
       <button class="vsnd" aria-label="Turn sound on"></button>
