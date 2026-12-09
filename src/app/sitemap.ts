@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { withBundledTemplates } from "@/lib/bundled-templates";
 import { absoluteUrl } from "@/lib/seo";
-import { templatePath } from "@/lib/template-url";
+import { categoryPath, templatePath } from "@/lib/template-url";
 import { supabase } from "@/lib/supabase";
 import { templateIsVisible } from "@/lib/template-visibility";
 
@@ -23,8 +23,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // A catalogue read failure still serves the static pages rather than an error.
   if (categories.error || templates.error) return pages;
   const visible = withBundledTemplates(templates.data || [], categories.data || []).filter(t => templateIsVisible(t, categories.data || []));
+  const occasions = (categories.data || []).filter(c => visible.some(t => t.category?.toLowerCase() === c.name.trim().toLowerCase()));
   return [
     ...pages,
+    ...occasions.map(c => ({ url: absoluteUrl(categoryPath(c.name)), changeFrequency: "weekly" as const, priority: 0.85 })),
     ...visible.map(t => ({
       url: absoluteUrl(templatePath(t)),
       lastModified: t.created_at ? new Date(t.created_at) : undefined,

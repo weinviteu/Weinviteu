@@ -1,0 +1,108 @@
+/* Occasion landing page: the parts the templates catalogue doesn't already style. */
+.summary,
+.howItWorks,
+.others {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 6%;
+  box-sizing: border-box;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+.facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.facts span {
+  padding: 8px 16px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 999px;
+  font-size: 13.5px;
+  color: #d9c3a0;
+}
+.facts strong { color: #f4d49d; font-weight: 600; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.primary { background: linear-gradient(110deg, #dfad65, #f3d4a3); color: #241a12; }
+.secondary { border: 1px solid rgba(212, 175, 55, 0.4); color: #fbf3e3; }
+.primary:hover,
+.secondary:hover { transform: translateY(-1px); }
+.secondary:hover { border-color: var(--gold); }
+
+.howItWorks,
+.others {
+  padding-top: 32px;
+  padding-bottom: 32px;
+  border-top: 1px solid rgba(212, 175, 55, 0.15);
+}
+.howItWorks h2,
+.others h2 {
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(24px, 2.6vw, 32px);
+  color: #fbf3e3;
+}
+.howItWorks ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.howItWorks li {
+  counter-increment: step;
+  padding: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: var(--radius);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #b9a98f;
+}
+.howItWorks li::before {
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  margin-bottom: 8px;
+  font: 700 12px/1 var(--sans);
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+.howItWorks li strong { color: #fbf3e3; font-weight: 600; }
+
+.others ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.others a {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 999px;
+  font-size: 14px;
+  color: #f4d49d;
+  text-decoration: none;
+}
+.others a:hover { border-color: var(--gold); color: #fff; }
+
+@media (max-width: 760px) {
+  .howItWorks ol { grid-template-columns: 1fr; }
+  .actions { width: 100%; }
+  .primary,
+  .secondary { flex: 1; justify-content: center; }
+}

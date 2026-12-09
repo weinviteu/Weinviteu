@@ -49,6 +49,6 @@ describe('readable template links', () => {
     const t = { id: -1, slug: 'a-b-invitation', title: 'A B' };
     expect(templatePath(t)).toBe('/templates/a-b-invitation');
     expect(templatePreviewPath(t)).toBe('/templates/a-b-invitation/preview');
-    expect(categoryPath('Baby Shower')).toBe('/templates?category=baby-shower');
+    expect(categoryPath('Baby Shower')).toBe('/invitations/baby-shower');
   });
 });

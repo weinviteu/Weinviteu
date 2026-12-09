@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const config: NextConfig = {
   reactStrictMode: true,
+  async redirects() {
+    // Every occasion together is the templates catalogue.
+    return [{ source: '/invitations', destination: '/templates', permanent: true }];
+  },
   async headers() {
     return [{
       source: '/template-assets/:path*',

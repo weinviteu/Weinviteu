@@ -26,7 +26,7 @@ export function templatePreviewPath(template: TemplateLink) {
   return `${templatePath(template)}/preview`;
 }
 
-/** Catalogue filtered to one occasion: "Baby Shower" -> /templates?category=baby-shower */
+/** One occasion's landing page: "Baby Shower" -> /invitations/baby-shower */
 export function categoryPath(category: string) {
-  return `/templates?category=${slugify(category)}`;
+  return `/invitations/${slugify(category)}`;
 }

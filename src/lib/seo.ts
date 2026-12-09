@@ -23,21 +23,71 @@ export const SITE_KEYWORDS = [
   "anniversary invitation", "grand opening invitation", "interactive invitation website", "WeInviteU",
 ];
 
-/** Search phrases people actually use for each occasion, including Indian ceremony names. */
-const OCCASION_SEO: Record<string, { noun: string; keywords: string[] }> = {
-  wedding: { noun: "wedding", keywords: ["wedding invitation", "digital wedding card", "marriage e-invite", "shaadi invitation", "WhatsApp wedding invite", "wedding invitation website"] },
-  birthday: { noun: "birthday party", keywords: ["birthday invitation", "birthday e-invite", "digital birthday card", "kids birthday invitation", "1st birthday invitation"] },
-  "baby shower": { noun: "baby shower", keywords: ["baby shower invitation", "seemantham invitation", "godh bharai invitation", "valaikappu invitation", "digital baby shower card"] },
-  "baby naming": { noun: "naming ceremony", keywords: ["naming ceremony invitation", "namakaran invitation", "barsala invitation", "cradle ceremony invitation", "baby naming e-invite"] },
-  traditional: { noun: "traditional ceremony", keywords: ["griha pravesh invitation", "gruhapravesam invitation", "housewarming invitation", "pooja invitation", "satyanarayan pooja invite"] },
-  anniversary: { noun: "anniversary", keywords: ["anniversary invitation", "wedding anniversary e-invite", "25th anniversary invitation", "silver jubilee invitation"] },
-  corporate: { noun: "corporate event", keywords: ["corporate event invitation", "business event e-invite", "conference invitation", "product launch invitation"] },
-  "opening ceremony": { noun: "grand opening", keywords: ["grand opening invitation", "shop opening invitation", "inauguration invitation", "showroom launch invite"] },
+type OccasionCopy = { noun: string; keywords: string[]; title?: string; intro?: string };
+
+/** Search phrases people actually use for each occasion, including Indian ceremony names, plus the intro on its occasion page. */
+const OCCASION_SEO: Record<string, OccasionCopy> = {
+  wedding: {
+    noun: "wedding", title: "Wedding Invitations",
+    keywords: ["wedding invitation", "digital wedding card", "marriage e-invite", "shaadi invitation", "WhatsApp wedding invite", "wedding invitation website"],
+    intro: "Announce your big day with a 3D digital wedding invitation your guests will remember. Each design opens like a story, with your names, wedding date and muhurtham, venue map, photos and your favourite song, and every function from haldi and mehendi to the reception can live in one link that you share on WhatsApp with every guest.",
+  },
+  birthday: {
+    noun: "birthday party", title: "Birthday Invitations",
+    keywords: ["birthday invitation", "birthday e-invite", "digital birthday card", "kids birthday invitation", "1st birthday invitation"],
+    intro: "From a first birthday to a milestone fiftieth, our 3D digital birthday invitations bring the party to every guest's phone. Add photos, the party theme, time, venue map and music, then share one link on WhatsApp so everyone knows when and where to celebrate.",
+  },
+  "baby shower": {
+    noun: "baby shower", title: "Baby Shower Invitations",
+    keywords: ["baby shower invitation", "seemantham invitation", "godh bharai invitation", "valaikappu invitation", "digital baby shower card"],
+    intro: "Celebrate the mother-to-be with a gentle, joyful 3D digital invitation for a baby shower, seemantham, godh bharai or valaikappu. Personalise it with the parents' names, photos, date, venue and music, and share it with family near and far in a single WhatsApp link.",
+  },
+  "baby naming": {
+    noun: "naming ceremony", title: "Naming Ceremony Invitations",
+    keywords: ["naming ceremony invitation", "namakaran invitation", "barsala invitation", "cradle ceremony invitation", "baby naming e-invite"],
+    intro: "Welcome your little one with a 3D digital invitation for the naming ceremony, namakaran, barsala or cradle ceremony. Share the baby's first photos, the muhurtham, venue and directions with everyone you love, all in one beautiful link.",
+  },
+  traditional: {
+    noun: "traditional ceremony", title: "Griha Pravesh & Pooja Invitations",
+    keywords: ["griha pravesh invitation", "gruhapravesam invitation", "housewarming invitation", "pooja invitation", "satyanarayan pooja invite"],
+    intro: "Invite family and friends to your griha pravesh, housewarming, Satyanarayan pooja or any traditional ceremony with a 3D digital invitation rooted in tradition. Add the muhurtham, address with a map, photos and devotional music, and share it on WhatsApp with every guest.",
+  },
+  anniversary: {
+    noun: "anniversary", title: "Anniversary Invitations",
+    keywords: ["anniversary invitation", "wedding anniversary e-invite", "25th anniversary invitation", "silver jubilee invitation"],
+    intro: "Mark years of togetherness with a 3D digital anniversary invitation, whether it's a first anniversary, a silver jubilee or a golden one. Tell your story with photos, music, the date and venue, and gather everyone with one link.",
+  },
+  corporate: {
+    noun: "corporate event", title: "Corporate Event Invitations",
+    keywords: ["corporate event invitation", "business event e-invite", "conference invitation", "product launch invitation"],
+    intro: "Make a polished first impression with a 3D digital invitation for your conference, product launch, annual day or business event. Add your branding, agenda, venue map and timings, and send one link to every attendee.",
+  },
+  "opening ceremony": {
+    noun: "grand opening", title: "Grand Opening Invitations",
+    keywords: ["grand opening invitation", "shop opening invitation", "inauguration invitation", "showroom launch invite"],
+    intro: "Open your new shop, showroom, office or restaurant in style with a 3D digital inauguration invitation. Share the date, time, address with a map and photos of your new space, and reach customers, partners and family with a single WhatsApp link.",
+  },
 };
 
-function occasion(category?: string | null) {
+function occasion(category?: string | null): OccasionCopy {
   const key = category?.trim().toLowerCase() || "";
   return OCCASION_SEO[key] ?? { noun: key || "celebration", keywords: [`${key || "event"} invitation`, `${key || "event"} e-invite`] };
+}
+
+/** Heading, title, description, intro and keywords for one occasion's landing page. */
+export function occasionSeo(category: string, startingPrice: string) {
+  const name = category.trim();
+  const copy = occasion(name);
+  const heading = copy.title ?? `${name} Invitations`;
+  const intro = copy.intro ??
+    `Celebrate your ${copy.noun} with a 3D digital invitation from ${SITE_NAME}. Preview every design live, then we personalise it with your names, date, venue, photos and music and send you one link to share on WhatsApp with unlimited guests.`;
+  return {
+    heading,
+    title: `${heading} – 3D Digital ${name} E-Invites`,
+    description: `Browse ${SITE_NAME}'s 3D digital ${copy.noun} invitations. Preview each design live, get it personalised with your names, photos, music and venue map, and share one link on WhatsApp with unlimited guests. From ${startingPrice} + GST, ready in 24–48 hours.`,
+    intro,
+    keywords: [...copy.keywords, `3D ${copy.noun} invitation`, `digital ${copy.noun} invitation`, SITE_NAME],
+  };
 }
 
 export const absoluteUrl = (path: string) => (/^https?:\/\//.test(path) ? path : `${SITE_URL}${path.startsWith("/") ? "" : "/"}${path}`);
