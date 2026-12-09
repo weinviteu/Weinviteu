@@ -12,6 +12,13 @@ const config: NextConfig = {
       // Raw template files still load inside previews but are never the address shown in search.
       source: '/templates/:file(.*\\.html)',
       headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+    }, {
+      // robots.txt only stops crawling; this keeps admin screens out of the index even when linked from elsewhere.
+      source: '/admin/:path*',
+      headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+    }, {
+      source: '/admin',
+      headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
     }];
   },
   serverExternalPackages: ['playwright-core', '@sparticuz/chromium', 'sharp'],

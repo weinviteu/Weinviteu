@@ -74,6 +74,8 @@ export const organizationJsonLd = {
       slogan: SITE_TAGLINE,
       description: SITE_DESCRIPTION,
       areaServed: "IN",
+      sameAs: ["https://www.instagram.com/weinvite_u"],
+      contactPoint: { "@type": "ContactPoint", contactType: "customer service", url: absoluteUrl("/contact"), areaServed: "IN" },
       parentOrganization: { "@type": "Organization", name: "RAKVIH Solutions Private Limited", url: "https://rakvih.in/" },
     },
     {
