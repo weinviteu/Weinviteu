@@ -11,6 +11,9 @@ export const SITE_URL = (
 ).replace(/\/+$/, "");
 
 export const SITE_NAME = "WeInviteU";
+/** Ways people type the brand: "We Invite You" in search should still find WeInviteU. */
+export const SITE_ALTERNATE_NAMES = ["We Invite U", "We Invite You", "WeInviteYou", "Weinviteu"];
+
 export const SITE_TAGLINE = "Making Every Invitation Special";
 
 export const SITE_DESCRIPTION =
@@ -20,7 +23,7 @@ export const SITE_KEYWORDS = [
   "digital invitation", "3D digital invitation", "e-invite", "online invitation card", "WhatsApp invitation",
   "digital wedding card", "birthday e-invite", "baby shower invitation",
   "naming ceremony invitation", "griha pravesh invitation", "housewarming invitation", "pooja invitation",
-  "anniversary invitation", "grand opening invitation", "interactive invitation website", "WeInviteU",
+  "anniversary invitation", "grand opening invitation", "interactive invitation website", "WeInviteU", ...SITE_ALTERNATE_NAMES,
 ];
 
 type OccasionCopy = { noun: string; keywords: string[]; title?: string; intro?: string };
@@ -119,6 +122,7 @@ export const organizationJsonLd = {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
+      alternateName: SITE_ALTERNATE_NAMES,
       url: SITE_URL,
       logo: absoluteUrl("/images/logo.png"),
       slogan: SITE_TAGLINE,
@@ -132,6 +136,7 @@ export const organizationJsonLd = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       name: SITE_NAME,
+      alternateName: SITE_ALTERNATE_NAMES,
       url: SITE_URL,
       inLanguage: "en-IN",
       publisher: { "@id": `${SITE_URL}/#organization` },
